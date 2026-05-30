@@ -1,0 +1,75 @@
+{
+  "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Stage 1 minimal resource-group-scoped deployment for the Azure Blob Storage static website portal-only lab. No VMs, CSE, or lab resources are deployed; learners create the Storage account manually in the provided resource group."
+  },
+  "parameters": {
+    "azureUserName": {
+      "type": "string",
+      "metadata": {
+        "description": "CloudLabs-provided Azure user UPN."
+      }
+    },
+    "azurePassword": {
+      "type": "securestring",
+      "metadata": {
+        "description": "CloudLabs-provided Azure user password."
+      }
+    },
+    "ODLID": {
+      "type": "string",
+      "metadata": {
+        "description": "CloudLabs ODL identifier."
+      }
+    },
+    "DeploymentID": {
+      "type": "string",
+      "metadata": {
+        "description": "CloudLabs deployment identifier."
+      }
+    },
+    "adminUsername": {
+      "type": "string",
+      "metadata": {
+        "description": "Unused for this no-VM lab; retained for CloudLabs parameter compatibility."
+      }
+    },
+    "adminPassword": {
+      "type": "securestring",
+      "metadata": {
+        "description": "Unused for this no-VM lab; retained for CloudLabs parameter compatibility."
+      }
+    },
+    "trainerUserName": {
+      "type": "string",
+      "metadata": {
+        "description": "Unused for this no-VM lab; retained for CloudLabs parameter compatibility."
+      }
+    },
+    "trainerUserPassword": {
+      "type": "string",
+      "metadata": {
+        "description": "Unused for this no-VM lab; retained for CloudLabs parameter compatibility."
+      }
+    }
+  },
+  "variables": {},
+  "resources": [],
+  "outputs": {
+    "GET-ResourceGroupName": {
+      "type": "string",
+      "value": "[resourceGroup().name]",
+      "metadata": {
+        "description": "The single resource group learners must use for the lab."
+      }
+    },
+    "GET-Location": {
+      "type": "string",
+      "value": "[resourceGroup().location]",
+      "metadata": {
+        "description": "The preferred Azure region for the learner-created Storage account."
+      }
+    }
+  }
+}

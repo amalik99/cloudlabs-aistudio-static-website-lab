@@ -1,0 +1,89 @@
+{
+  "properties": {
+    "displayName": "Deploy Static Website on Azure Blob Storage Sandbox Policy",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "CloudLabs sandbox guardrail for the static website on Azure Blob Storage lab. Denies VM and VM-related networking resources, keeps Storage accounts in the lab resource group location, and restricts Storage accounts to low-cost Standard LRS. The policy does not deny Storage blob service, container, or data-plane blob upload operations needed for the portal static website upload flow.",
+    "metadata": {
+      "category": "CloudLabs",
+      "cloudlabs.packageId": "040574ff-2294-4a42-8305-568fdefed393"
+    },
+    "parameters": {
+      "allowedStorageSkus": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed Storage account SKUs",
+          "description": "Storage account SKUs permitted for the lab. Standard_LRS is used to keep the static website lab low cost."
+        },
+        "defaultValue": [
+          "Standard_LRS"
+        ]
+      },
+      "deniedVmAndNetworkTypes": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Denied VM and VM-related network resource types",
+          "description": "Compute and networking resource types that are unnecessary for a Storage static website lab."
+        },
+        "defaultValue": [
+          "Microsoft.Compute/virtualMachines",
+          "Microsoft.Compute/virtualMachineScaleSets",
+          "Microsoft.Compute/availabilitySets",
+          "Microsoft.Compute/disks",
+          "Microsoft.Compute/snapshots",
+          "Microsoft.Compute/images",
+          "Microsoft.Network/virtualNetworks",
+          "Microsoft.Network/networkInterfaces",
+          "Microsoft.Network/publicIPAddresses",
+          "Microsoft.Network/networkSecurityGroups",
+          "Microsoft.Network/loadBalancers",
+          "Microsoft.Network/applicationGateways",
+          "Microsoft.Network/natGateways",
+          "Microsoft.Network/bastionHosts",
+          "Microsoft.Network/routeTables",
+          "Microsoft.Network/privateEndpoints",
+          "Microsoft.Network/privateDnsZones"
+        ]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "field": "type",
+            "in": "[parameters('deniedVmAndNetworkTypes')]"
+          },
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Storage/storageAccounts"
+              },
+              {
+                "not": {
+                  "field": "sku.name",
+                  "in": "[parameters('allowedStorageSkus')]"
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Storage/storageAccounts"
+              },
+              {
+                "field": "location",
+                "notEquals": "[resourceGroup().location]"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "deny"
+      }
+    }
+  }
+}

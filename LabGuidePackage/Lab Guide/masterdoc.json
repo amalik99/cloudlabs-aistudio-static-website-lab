@@ -1,0 +1,27 @@
+{
+  "Name": "Deploy a Static Website on Azure Blob Storage",
+  "Language": "English",
+  "BaseURL": "https://raw.githubusercontent.com/<owner>/<repo>/main/LabGuidePackage/Lab Guide/",
+  "Files": [
+    {
+      "RawFilePath": "Lab Guide/GettingStarted-V2.md",
+      "Order": 1
+    },
+    {
+      "RawFilePath": "Lab Guide/GettingStarted.md",
+      "Order": 2
+    },
+    {
+      "RawFilePath": "Lab Guide/Exercise-01-Create-the-Storage-account.md",
+      "Order": 3
+    },
+    {
+      "RawFilePath": "Lab Guide/Exercise-02-Enable-static-website-hosting-and-upload-files.md",
+      "Order": 4
+    },
+    {
+      "RawFilePath": "Lab Guide/Exercise-03-Verify-the-Live-Site-and-Clean-Up.md",
+      "Order": 5
+    }
+  ]
+}
